@@ -1,0 +1,111 @@
+/* ── Process ──────────────────────────────────────── */
+
+.process { background: var(--color-bg); }
+
+.process__header {
+  max-width: 640px;
+  margin-bottom: var(--space-16);
+}
+
+/* ── Timeline track ── */
+.process__track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+  position: relative;
+}
+
+.process__line {
+  position: absolute;
+  top: 28px;
+  left: calc(12.5% + 16px);
+  right: calc(12.5% + 16px);
+  height: 2px;
+  background: linear-gradient(90deg,
+    var(--color-primary) 0%,
+    var(--color-primary-light) 50%,
+    var(--color-primary) 100%
+  );
+  border-radius: var(--radius-full);
+  z-index: 0;
+}
+
+/* ── Step ── */
+.process__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  text-align: left;
+}
+
+.process__step-num {
+  width: 56px; height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 700;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--shadow-red);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+.process__step:hover .process__step-num {
+  transform: scale(1.12);
+}
+
+.process__step-card {
+  padding: var(--space-6);
+  width: 100%;
+  flex: 1;
+}
+
+.process__step-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.process__step-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.process__step-duration {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.process__step-body {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-loose);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .process__track { grid-template-columns: repeat(2, 1fr); }
+  .process__line  { display: none; }
+}
+@media (max-width: 640px) {
+  .process__track { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,130 @@
+/* ── Philosophy ───────────────────────────────────── */
+
+.philosophy {
+  background: var(--color-bg-alt);
+  position: relative;
+  overflow: hidden;
+}
+
+.philosophy__watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 14vw, 14rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--color-text);
+  opacity: 0.025;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.philosophy__container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-20);
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Left ── */
+.philosophy__left { position: sticky; top: calc(var(--nav-height) + var(--space-8)); }
+
+.philosophy__em {
+  font-style: italic;
+  color: var(--color-primary);
+}
+
+.philosophy__signature {
+  margin-top: var(--space-10);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.philosophy__sig-line {
+  flex: 1;
+  height: 1px;
+  max-width: 48px;
+  background: var(--color-border);
+}
+.philosophy__signature span {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ── Pillars list ── */
+.philosophy__pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.philosophy__pillar {
+  display: flex;
+  gap: var(--space-6);
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  transition: background var(--duration-fast);
+  position: relative;
+}
+.philosophy__pillar:first-child { padding-top: 0; }
+.philosophy__pillar:last-child  { border-bottom: none; }
+
+.philosophy__pillar::before {
+  content: '';
+  position: absolute;
+  left: -var(--space-6);
+  top: 0; bottom: 0;
+  width: 3px;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  opacity: 0;
+  transform: scaleY(0);
+  transition: opacity var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+.philosophy__pillar:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.philosophy__pillar-num {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+  opacity: 0.18;
+  flex-shrink: 0;
+  width: 60px;
+  transition: opacity var(--duration-base);
+}
+.philosophy__pillar:hover .philosophy__pillar-num { opacity: 0.5; }
+
+.philosophy__pillar-body { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.philosophy__pillar-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.philosophy__pillar-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-loose);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .philosophy__container { grid-template-columns: 1fr; gap: var(--space-12); }
+  .philosophy__left { position: static; }
+}
